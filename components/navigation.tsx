@@ -1,28 +1,16 @@
-import * as React from 'react';
-import { createStaticNavigation } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import Home from '../screens/Home';
-import Second from '../screens/Second';
+import { Appbar } from 'react-native-paper';
+import { getHeaderTitle } from '@react-navigation/elements';
+import { NativeStackHeaderProps } from '@react-navigation/native-stack';
 
-const RootStack = createNativeStackNavigator({
-  screenOptions: {
-    headerShown: true,
-    headerStyle: {
-      backgroundColor: '#f4511e',
-    },
-    headerTintColor: '#fff',
-    headerTitleStyle: {
-      fontWeight: 'bold',
-    },
-  },
-  screens: {
-    Home: Home,
-    Second: Second,
-  },
-});
+export default function CustomNavigationBar({ route,options, navigation, back }: NativeStackHeaderProps) {
 
-const Navigation = createStaticNavigation(RootStack);
+  const title = getHeaderTitle(options, route.name);
 
-export default function App() {
-  return <Navigation />;
+  return (
+    <Appbar.Header>
+      {back ? <Appbar.BackAction onPress={navigation.goBack} /> : null}
+      <Appbar.Content title={title} />
+      {options.headerRight?.({ tintColor: 'black' })}
+    </Appbar.Header>
+  );
 }
